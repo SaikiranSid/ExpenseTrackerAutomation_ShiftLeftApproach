@@ -23,7 +23,8 @@ npm run allure:open
 | `npm install` | Installs Playwright, Allure, Faker, and TypeScript |
 | `cp .env.example .env` | Creates your local environment file |
 | `npm run install:browsers` | Downloads Chromium, Firefox, and WebKit |
-| `npm test` | Runs 165 tests (55 specs × 3 browsers) and generates Allure report |
+| `npm test` | Runs 165 tests (excludes Allure demo) and generates Allure report |
+| Full suite (`npx playwright test`) | **168** tests (56 specs × 3 browsers) — total shown in Allure |
 | `npm run allure:open` | Opens the visual test report in your browser |
 
 > **Requirements:** Node.js 18+, npm 9+, Java 8+ (for Allure reports)
@@ -73,8 +74,9 @@ This framework automates testing of an Expense Tracker web app across these area
 **Numbers at a glance:**
 
 - **50** requirement-mapped test cases (TC-001 → TC-050)
-- **55** unique test specs
-- **165** total test runs (each spec runs on 3 browsers)
+- **56** unique test specs (55 requirement-mapped + 1 Allure demo)
+- **168** total test cases in Allure (56 specs × 3 browsers)
+- **165** runs via `npm test` (excludes `@intentional-failure` demo)
 - **2** report types: Playwright HTML + Allure
 
 ---
@@ -161,7 +163,9 @@ ExpenseTrackerAutomation/
 ├── types/                          ← TypeScript interfaces (User, Expense)
 ├── utils/                          ← Faker helpers, date/random utilities
 ├── helpers/                        ← Allure attachments, error simulation
-├── docs/POC_AND_KT_GUIDE.md        ← Demo script for knowledge transfer
+├── docs/
+│   ├── PROJECT_DOCUMENTATION.md    ← Technical deep-dive reference
+│   └── POC_AND_KT_GUIDE.md         ← Demo script for knowledge transfer
 │
 ├── playwright.config.ts            ← Playwright settings (browsers, timeouts, reporters)
 ├── global-teardown.ts              ← Auto-generates Allure HTML after every run
@@ -225,7 +229,8 @@ Copy `.env.example` to `.env` and adjust if needed:
 
 | Command | What it does |
 |---------|--------------|
-| `npm test` | Full suite (165 runs, 3 browsers) + auto Allure report |
+| `npm test` | Standard suite (165 runs) + auto Allure report |
+| `npx playwright test` | Full suite including Allure demo (**168** runs) |
 | `npm run test:smoke` | Critical path tests only (`@smoke` tag) |
 | `npm run test:sanity` | Core feature checks (`@sanity` tag) |
 | `npm run test:regression` | Full coverage (`@regression` tag) |
@@ -797,6 +802,15 @@ The Allure screenshot demo (`@intentional-failure`) deliberately fails to prove 
 npm run test:allure:demo
 ```
 
+### Why does Allure show 168 tests but `npm test` runs 165?
+
+| Command | Count | Reason |
+|---------|-------|--------|
+| Allure report (full suite) | **168** | 56 specs × 3 browsers |
+| `npm test` | **165** | Excludes 1 Allure demo spec × 3 browsers (`@intentional-failure`) |
+
+Run `npx playwright test --list` to see all 168. The extra 3 runs are the intentional-failure screenshot demo on Chromium, Firefox, and WebKit.
+
 ### How do I add a new test case ID?
 
 1. Add the constant in `constants/testCaseIds.ts`
@@ -809,6 +823,7 @@ npm run test:allure:demo
 
 | Document | Description |
 |----------|-------------|
+| [docs/PROJECT_DOCUMENTATION.md](docs/PROJECT_DOCUMENTATION.md) | Full technical reference — architecture, TC matrix, fixtures, reporting |
 | [docs/POC_AND_KT_GUIDE.md](docs/POC_AND_KT_GUIDE.md) | Step-by-step demo script for knowledge transfer sessions |
 | [.cursor_rules](.cursor_rules) | AI and developer coding conventions |
 | [.env.example](.env.example) | Environment variable template |

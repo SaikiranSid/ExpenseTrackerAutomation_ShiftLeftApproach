@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+node_modules/playwright-core/.local-browsers/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Playwright artifacts
+playwright-report/
+test-results/
+blob-report/
+trace.zip
+
+# Allure artifacts
+allure-results/
+allure-report/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+*.swo
+.vscode/settings.json

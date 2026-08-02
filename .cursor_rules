@@ -1,0 +1,10 @@
+# Cursor Rules — Expense Tracker Playwright Automation
+
+1. Use only `page.getByTestId()` for element interaction.
+2. Use only the provided `data-testid` values.
+3. Use `await page.setContent(mockHTML)` in a `beforeEach()` hook.
+4. Use TypeScript throughout.
+5. Use `@faker-js/faker` for dynamic test data.
+6. Follow enterprise-grade Playwright and POM best practices.
+7. Do not generate Selenium, Cypress, or Java code.
+8. Ensure all generated code is immediately runnable after installing dependencies.
